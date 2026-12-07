@@ -186,3 +186,4 @@ cython_debug/
 
 # Private test report
 private test report*
+trivy-test-report.json
