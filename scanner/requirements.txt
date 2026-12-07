@@ -1,0 +1,15 @@
+# Scanner virtual environment — isolated from the FastAPI backend.
+#
+# This environment exists solely to run Semgrep. It is kept separate
+# because Semgrep's opentelemetry-api~=1.37.0 constraint conflicts with
+# FastAPI's opentelemetry-api>=1.44.0 requirement.
+#
+# Setup (run once from the VulnPilot project root):
+#   python -m venv scanner/.venv
+#   scanner/.venv/Scripts/pip install -r scanner/requirements.txt
+#
+# The backend invokes Semgrep via its absolute path:
+#   <project_root>/scanner/.venv/Scripts/semgrep.exe
+# It never relies on the system PATH.
+semgrep>=1.185.0
+

@@ -1,0 +1,25 @@
+rules:
+  - id: vulnpilot.python.sql-injection
+    languages:
+      - python
+    severity: ERROR
+    message: "Possible SQL injection: untrusted input reaches a SQL execution call."
+    metadata:
+      category: security
+      technology:
+        - python
+      cwe:
+        - "CWE-89"
+      owasp:
+        - "A03:2021"
+      shortDescription: "Possible SQL injection"
+      rule_id: "vulnpilot.python.sql-injection"
+    mode: taint
+    pattern-sources:
+      - pattern: $INPUT
+        filters:
+          - metavariable-regex:
+              metavariable: $INPUT
+              regex: "username"
+    pattern-sinks:
+      - pattern: $CURSOR.execute($QUERY)
